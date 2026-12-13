@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Daniel Zunarelli"
 title_separator          : "-"
 name                     : &name "Daniel Zunarelli"
-description              : &description "personal description"
+description              : &description "Daniel Zunarelli – Data Engineer at AB InBev. Python, SQL, PySpark, Databricks, Airflow, dbt and GCP."
 url                      : https://danielzunarelli.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "danielzunarelli.github.io"
@@ -26,7 +26,7 @@ author:
   pronouns         : # example: "she/her"  
   bio              : "Curious about data, passionate about tech. Always learning, always building."
   location         : "Curitiba - Brazil"
-  employer         : #"Red Brick University"
+  employer         : "AB InBev"
   uri              : # URL
   email            : "daniel.zunarelli@gmail.com" 
 

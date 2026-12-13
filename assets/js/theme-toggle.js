@@ -1,23 +1,20 @@
-// Theme Toggle functionality
-document.addEventListener('DOMContentLoaded', function() {
-  const themeToggle = document.getElementById('theme-toggle');
-  
-  // Check for saved theme preference, otherwise use light theme
-  const savedTheme = localStorage.getItem('theme');
-  
-  // Set initial theme
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    themeToggle.checked = savedTheme === 'dark';
-  } else {
-    document.documentElement.setAttribute('data-theme', 'light');
-    themeToggle.checked = false;
-  }
-  
-  // Handle theme toggle
-  themeToggle.addEventListener('change', function() {
-    const theme = this.checked ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+// Theme toggle: o tema inicial já é aplicado por um script inline no <head>.
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
+
+  toggle.checked = root.getAttribute('data-theme') === 'dark';
+
+  toggle.addEventListener('change', function () {
+    var theme = this.checked ? 'dark' : 'light';
+    // Desliga as transições para todas as cores mudarem no mesmo quadro.
+    root.classList.add('theme-switching');
+    root.setAttribute('data-theme', theme);
+    void root.offsetHeight; // força o recálculo de estilo antes de religar as transições
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { root.classList.remove('theme-switching'); });
+    });
+    try { localStorage.setItem('theme', theme); } catch (e) {}
   });
-});
+})();

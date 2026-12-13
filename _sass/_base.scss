@@ -7,7 +7,15 @@ html {
   min-height: 100%;
   background-color: var(--background-color);
   color: var(--text-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Troca de tema instantânea e uniforme: desliga as transições durante a troca. */
+html.theme-switching,
+html.theme-switching *:not(.theme-toggle__slider),
+html.theme-switching *:not(.theme-toggle__slider)::before,
+html.theme-switching *::after {
+  -webkit-transition: none !important;
+  transition: none !important;
 }
 
 body {
@@ -18,7 +26,6 @@ body {
   font-family: $global-font-family;
   line-height: 1.5;
   background-color: var(--background-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
 
   &.overflow--hidden {
     /* when primary navigation is visible, the content in the background won't scroll */
